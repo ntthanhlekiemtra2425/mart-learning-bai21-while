@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART LEARNING · Bài 21: Câu lệnh lặp While</title>
+<style>
+:root{--ink:#0b2547;--muted:#3f5c85;--blue:#1668e3;--blue2:#0b4fc0;--sky:#19b6ff;--cyan:#22d3ee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;
+background:radial-gradient(900px 520px at 6% -4%,#b9e3ff99,transparent 62%),linear-gradient(rgba(25,120,230,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(25,120,230,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(180deg,#e4f2ff,#f6fbff 45%,#e9f4ff);background-attachment:fixed}
+header{background:linear-gradient(120deg,#05245a,#0a47b8 55%,#0d5ccc);color:#fff;padding:34px 20px 30px;box-shadow:0 10px 30px #0a47b855;border-bottom:3px solid #19b6ff}
+.in{max-width:960px;margin:0 auto}
+header small{display:block;letter-spacing:.14em;font-weight:700;font-size:13px;color:#e3f5ff}
+h1{margin:8px 0 6px;font-size:clamp(26px,5vw,40px)}
+header p{margin:0;color:#fff}
+main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:linear-gradient(180deg,#fff,#f1f8ff);border:1px solid #c5ddf9;border-top:5px solid var(--blue);border-radius:20px;padding:26px;box-shadow:0 18px 40px #1668e32e,0 6px 0 #c5ddf9}
+.card h2{margin:0 0 8px;font-size:23px;color:#0a3d91}
+.card p{margin:0 0 20px;color:var(--muted)}
+.btn{display:inline-block;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.03em;padding:14px 24px;border-radius:14px;min-height:44px;background:linear-gradient(180deg,#2271de,#0b4fc0);box-shadow:0 5px 0 #08306f,0 12px 22px #0b4fc055;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #08306f}
+.btn:focus-visible{outline:3px solid #19b6ff;outline-offset:3px}
+.btn.alt{background:#fff;color:#0a3d91;border:2px solid #9fc4ee;box-shadow:0 5px 0 #c5ddf9}
+.note{max-width:960px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><small>SMART LEARNING · TIN HỌC 10 · CHỦ ĐỀ 5</small><h1>Bài 21: Câu lệnh lặp While</h1><p>Học tập theo nhiệm vụ · Thực hành · Tự đánh giá</p></div></header>
+<main>
+<section class="card"><h2>Học sinh</h2><p>Chọn lớp, chọn họ tên, làm các phiếu học tập và nộp bài.</p>
+<a class="btn" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec">VÀO LÀM PHIẾU HỌC TẬP →</a></section>
+<section class="card"><h2>Giáo viên</h2><p>Quản trị lớp, phát hành phiếu, xem bài đã nộp và báo cáo.</p>
+<a class="btn alt" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec?view=teacher">GIAO DIỆN GIÁO VIÊN →</a></section>
+</main>
+<div class="note">Trang cổng này chỉ chứa liên kết. Dữ liệu học tập được lưu trong Google Sheets của giáo viên.</div>
+</body>
+</html>
