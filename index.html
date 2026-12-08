@@ -14,7 +14,7 @@ header{background:linear-gradient(120deg,#05245a,#0a47b8 55%,#0d5ccc);color:#fff
 header small{display:block;letter-spacing:.14em;font-weight:700;font-size:13px;color:#e3f5ff}
 h1{margin:8px 0 6px;font-size:clamp(26px,5vw,40px)}
 header p{margin:0;color:#fff}
-main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,520px));justify-content:center;gap:22px}
 .card{background:linear-gradient(180deg,#fff,#f1f8ff);border:1px solid #c5ddf9;border-top:5px solid var(--blue);border-radius:20px;padding:26px;box-shadow:0 18px 40px #1668e32e,0 6px 0 #c5ddf9}
 .card h2{margin:0 0 8px;font-size:23px;color:#0a3d91}
 .card p{margin:0 0 20px;color:var(--muted)}
@@ -23,6 +23,8 @@ main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #08306f}
 .btn:focus-visible{outline:3px solid #19b6ff;outline-offset:3px}
 .btn.alt{background:#fff;color:#0a3d91;border:2px solid #9fc4ee;box-shadow:0 5px 0 #c5ddf9}
+.card[hidden]{display:none}
+.forget{margin-top:14px}.forget button{background:none;border:0;padding:6px 2px;color:#3f5c85;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:36px}
 .note{max-width:960px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
@@ -32,9 +34,22 @@ main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-
 <main>
 <section class="card"><h2>Học sinh</h2><p>Chọn lớp, chọn họ tên, làm các phiếu học tập và nộp bài.</p>
 <a class="btn" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec">VÀO LÀM PHIẾU HỌC TẬP →</a></section>
-<section class="card"><h2>Giáo viên</h2><p>Quản trị lớp, phát hành phiếu, xem bài đã nộp và báo cáo.</p>
-<a class="btn alt" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec?view=teacher">GIAO DIỆN GIÁO VIÊN →</a></section>
+<section class="card" id="gvCard" hidden><h2>Giáo viên</h2><p>Quản trị lớp, phát hành phiếu, xem bài đã nộp, báo cáo và lấy mã QR cho học sinh.</p>
+<a class="btn alt" id="gvLink" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec?view=teacher">VÀO QUẢN TRỊ →</a>
+<div class="forget"><button type="button" id="gvForget">Quên máy này</button></div></section>
 </main>
 <div class="note">Trang cổng này chỉ chứa liên kết. Dữ liệu học tập được lưu trong Google Sheets của giáo viên.</div>
+<script>
+(function(){
+  var KEY='sl_bai21_gv',card=document.getElementById('gvCard');
+  function get(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function set(v){try{if(v)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY);return true;}catch(e){return false;}}
+  var q=location.search||'',want=/[?&]gv(=1|=on|=)?(&|$)/.test(q),off=/[?&]gv=off(&|$)/.test(q),show=get();
+  if(off){set(false);show=false;}else if(want){set(true);show=true;}
+  if((want||off)&&window.history&&history.replaceState){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}
+  card.hidden=!show;
+  document.getElementById('gvForget').addEventListener('click',function(){set(false);card.hidden=true;});
+})();
+</script>
 </body>
 </html>
