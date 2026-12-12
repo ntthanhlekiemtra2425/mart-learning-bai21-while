@@ -32,24 +32,9 @@ main{max-width:960px;margin:28px auto;padding:0 16px;display:grid;grid-template-
 <body>
 <header><div class="in"><small>SMART LEARNING · TIN HỌC 10 · CHỦ ĐỀ 5</small><h1>Bài 21: Câu lệnh lặp While</h1><p>Học tập theo nhiệm vụ · Thực hành · Tự đánh giá</p></div></header>
 <main>
-<section class="card"><h2>Học sinh</h2><p>Chọn lớp, chọn họ tên, làm các phiếu học tập và nộp bài.</p>
-<a class="btn" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec">VÀO LÀM PHIẾU HỌC TẬP →</a></section>
-<section class="card" id="gvCard" hidden><h2>Giáo viên</h2><p>Quản trị lớp, phát hành phiếu, xem bài đã nộp, báo cáo và lấy mã QR cho học sinh.</p>
-<a class="btn alt" id="gvLink" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec?view=teacher">VÀO QUẢN TRỊ →</a>
-<div class="forget"><button type="button" id="gvForget">Quên máy này</button></div></section>
+<section class="card" id="gvCard"><h2>Giáo viên</h2><p>Quản trị lớp, phát hành phiếu, xem bài đã nộp, báo cáo và lấy mã QR cho học sinh.</p>
+<a class="btn alt" id="gvLink" href="https://script.google.com/macros/s/AKfycbzuh_CU2uzfX68801pQ2utoUGeGrMhhlA85vEV5f21ogx3cBh3mBxJS3s1crnqjSDgY5w/exec?view=teacher">VÀO QUẢN TRỊ →</a></section>
 </main>
 <div class="note">Trang cổng này chỉ chứa liên kết. Dữ liệu học tập được lưu trong Google Sheets của giáo viên.</div>
-<script>
-(function(){
-  var KEY='sl_bai21_gv',card=document.getElementById('gvCard');
-  function get(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
-  function set(v){try{if(v)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY);return true;}catch(e){return false;}}
-  var q=location.search||'',want=/[?&]gv(=1|=on|=)?(&|$)/.test(q),off=/[?&]gv=off(&|$)/.test(q),show=get();
-  if(off){set(false);show=false;}else if(want){set(true);show=true;}
-  if((want||off)&&window.history&&history.replaceState){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}
-  card.hidden=!show;
-  document.getElementById('gvForget').addEventListener('click',function(){set(false);card.hidden=true;});
-})();
-</script>
 </body>
 </html>
